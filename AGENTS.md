@@ -4,8 +4,8 @@ Rust workspace (`crates/*`). `gdtk` is a Godot toolkit CLI: GDScript/GodotCfg pa
 
 ## Toolchain
 
-- Everything requires **nightly Rust**: every crate uses `#![feature(...)]`. There is no `rust-toolchain.toml`; CI pins `nightly-2024-12-01` (duplicated across every workflow — `nightlies.yml` semi-automatically rotates it via PRs). If stable errors on unstable features, you're on the wrong toolchain.
-- `rustfmt.toml` sets `unstable_features = true`, so formatting needs nightly rustfmt: `cargo +nightly fmt`.
+- Everything requires **nightly Rust**: every crate uses `#![feature(...)]`. `rust-toolchain.toml` pins a dated nightly, and the CI workflows install the toolchain from that file; `nightlies.yml` bumps the pin via a PR so updates are CI-gated instead of automatic. If stable errors on unstable features, you're on the wrong toolchain.
+- `rustfmt.toml` sets `unstable_features = true`, so formatting needs nightly rustfmt: `cargo fmt` (the toolchain file makes this nightly).
 
 ## Commands (mirror CI)
 
