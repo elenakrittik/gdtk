@@ -19,14 +19,20 @@ enum State {
 /// A command-line argument parser.
 #[derive(Debug)]
 pub struct Parser {
-    inner: std::iter::Peekable<std::iter::Skip<InnerParser>>,
+    inner: std::iter::Peekable<InnerParser>,
 }
 
 impl Parser {
     /// Create a new `Parser` from the environment.
     pub fn from_env() -> Self {
+        Self::from_args(std::env::args().skip(1))
+    }
+
+    /// Create a new `Parser` from the given arguments, excluding the
+    /// program name.
+    pub fn from_args(args: impl IntoIterator<Item = String>) -> Self {
         Self {
-            inner: InnerParser::from_env().skip(1).peekable(),
+            inner: InnerParser::new(args).peekable(),
         }
     }
 
@@ -51,15 +57,18 @@ impl Iterator for Parser {
 
 #[derive(Debug)]
 struct InnerParser {
-    args: std::env::Args,
+    args: std::vec::IntoIter<String>,
     state: State,
 }
 
 impl InnerParser {
-    /// Create a new `Parser` from the environment.
-    fn from_env() -> Self {
+    fn new(args: impl IntoIterator<Item = String>) -> Self {
         Self {
-            args: std::env::args(),
+            // easier to collect and then turn back into an iterator than have to make the parsers
+            // and everything that interacts with it (which is the entirety of a cli) have to
+            // hardcore the concrete type themselves and then specify it or make their own commands
+            // generic over the parser type as well
+            args: args.into_iter().collect::<Vec<_>>().into_iter(),
             state: State::None,
         }
     }
@@ -75,7 +84,7 @@ impl InnerParser {
             if arg.trim().is_empty() {
                 self.state = State::TreatAsValues;
 
-                return Some(Arg::Value(self.args.next()?));
+                return Some(Arg::EndOfOptions);
             }
 
             // encountered `--key=val`
@@ -131,5 +140,58 @@ impl Iterator for InnerParser {
             }
             State::TreatAsValues => Arg::Value(self.args.next()?),
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn parse(args: &[&str]) -> Vec<Arg> {
+        Parser::from_args(args.iter().map(|arg| (*arg).to_owned())).collect()
+    }
+
+    #[test]
+    fn double_dash_separates_options_from_values() {
+        assert_eq!(
+            parse(&["run", "--headless"]),
+            [
+                Arg::Value("run".to_owned()),
+                Arg::Long("headless".to_owned())
+            ]
+        );
+
+        assert_eq!(
+            parse(&["run", "--", "--headless", "res://scene.tscn"]),
+            [
+                Arg::Value("run".to_owned()),
+                Arg::EndOfOptions,
+                Arg::Value("--headless".to_owned()),
+                Arg::Value("res://scene.tscn".to_owned()),
+            ]
+        );
+    }
+
+    #[test]
+    fn double_dash_at_the_end_is_still_emitted() {
+        assert_eq!(
+            parse(&["4.3", "--"]),
+            [Arg::Value("4.3".to_owned()), Arg::EndOfOptions]
+        );
+    }
+
+    #[test]
+    fn short_and_long_options_are_split() {
+        assert_eq!(
+            parse(&["-abc", "--mono", "--key=value"]),
+            [
+                Arg::Short('a'),
+                Arg::Short('b'),
+                Arg::Short('c'),
+                Arg::Long("mono".to_owned()),
+                Arg::Long("key".to_owned()),
+                Arg::Value("value".to_owned()),
+            ]
+        );
     }
 }

@@ -1,10 +1,10 @@
 use gdtk_gdscript_ast::{ASTClassStmt, ASTEnumStmt, ASTEnumVariant};
 
+use crate::Parser;
 use crate::block::parse_block;
 use crate::expressions::parse_expr;
 use crate::lexer::{Token, TokenKind};
 use crate::utils::{advance_and_parse, delemited_by, expect, parse_ident};
-use crate::Parser;
 
 pub fn parse_enum<'a>(parser: &mut Parser<'a, impl Iterator<Item = Token<'a>>>) -> ASTEnumStmt<'a> {
     let start = parser.span_start();
@@ -92,7 +92,7 @@ mod tests {
     use gdtk_gdscript_ast::*;
 
     use crate::classes::{parse_class, parse_enum};
-    use crate::test_utils::{create_parser, make_ident, make_number, make_string, PASS_STMT};
+    use crate::test_utils::{PASS_STMT, create_parser, make_ident, make_number, make_string};
 
     #[test]
     fn test_parse_class() {

@@ -2,10 +2,10 @@ use gdtk_gdscript_ast::{ASTExpr, ASTFunction, ASTFunctionKind, DictValue};
 
 use crate::lexer::{Token, TokenKind};
 use crate::{
-    expressions::parse_expr,
-    functions::{parse_func, ParseFuncOptions},
-    utils::{delemited_by, expect, parse_ident},
     Parser,
+    expressions::parse_expr,
+    functions::{ParseFuncOptions, parse_func},
+    utils::{delemited_by, expect, parse_ident},
 };
 
 pub fn parse_array<'a>(

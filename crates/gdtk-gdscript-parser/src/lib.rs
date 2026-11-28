@@ -1,12 +1,12 @@
 //! A GDScript 2.0 parser.
 
-#![feature(decl_macro, stmt_expr_attributes, type_alias_impl_trait, let_chains)]
+#![feature(decl_macro, stmt_expr_attributes)]
 
 use std::iter::Peekable;
 
 use gdtk_gdscript_ast::{ASTFile, CodeBlock};
 
-use crate::lexer::{token::TokenKind, Token};
+use crate::lexer::{Token, token::TokenKind};
 use crate::statement::parse_statement;
 
 pub mod block;

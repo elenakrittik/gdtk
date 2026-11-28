@@ -1,7 +1,7 @@
 use gdtk_gdscript_ast::{ASTExpr, ASTExprKind};
 
-use crate::lexer::{Token, TokenKind};
 use crate::Parser;
+use crate::lexer::{Token, TokenKind};
 
 /// Assert that the next token is of the given variant, and optionally
 /// return it's value.

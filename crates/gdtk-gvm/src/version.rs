@@ -2,7 +2,7 @@ use versions::Version as SemanticVersion;
 
 use crate::queries::releases::Release as GraphQLRelease;
 
-#[derive(PartialEq, Debug)]
+#[derive(PartialEq, Debug, Clone)]
 pub struct OnlineVersion {
     semantic: SemanticVersion,
     data: GraphQLRelease,

@@ -1,9 +1,9 @@
 use gdtk_gdscript_ast::CodeBlock;
 
+use crate::Parser;
 use crate::lexer::{Token, TokenKind};
 use crate::statement::parse_statement;
 use crate::utils::expect;
-use crate::Parser;
 
 pub fn parse_block<'a>(
     parser: &mut Parser<'a, impl Iterator<Item = Token<'a>>>,

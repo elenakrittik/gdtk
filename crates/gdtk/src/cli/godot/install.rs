@@ -14,17 +14,29 @@ use gdtk_gvm::{
 use gdtk_paths::camino::{Utf8Path, Utf8PathBuf};
 
 use super::symlink_default_version;
+use crate::cli::{unknown, utils::resolve_online_version};
 
 pub struct GodotInstallCommand {
-    version: OnlineVersion,
+    version: Option<String>,
     mono: bool,
 }
 
 impl tapcli::Command for GodotInstallCommand {
     type Error = anyhow::Error;
 
-    fn parse(_: &mut tapcli::Parser) -> Result<Self, Self::Error> {
-        let (version, mono) = prompt_for_version()?;
+    fn parse(parser: &mut tapcli::Parser) -> Result<Self, Self::Error> {
+        let mut version = None;
+        let mut mono = false;
+
+        for arg in parser {
+            match arg {
+                tapcli::Arg::Value(value) if version.is_none() => version = Some(value),
+                tapcli::Arg::Long(ref name) if name == "mono" => mono = true,
+                tapcli::Arg::Short('m') => mono = true,
+                tapcli::Arg::EndOfOptions => {}
+                other => unknown!(other),
+            }
+        }
 
         Ok(Self { version, mono })
     }
@@ -32,22 +44,20 @@ impl tapcli::Command for GodotInstallCommand {
     fn run(self) -> Result<Self::Output, Self::Error> {
         let mut manager = gdtk_gvm::VersionManager::load()?;
 
-        let target_dir = format!(
-            "{}{}",
-            self.version.name(),
-            if self.mono { "-mono" } else { "" }
-        );
+        let (version, mono) = match &self.version {
+            Some(spec) => (resolve_online_version(spec)?, self.mono),
+            None => prompt_for_version(self.mono)?,
+        };
+
+        let target_dir = format!("{}{}", version.name(), if mono { "-mono" } else { "" });
         let target_dir = gdtk_paths::godots_path()?.join(&target_dir);
 
-        if manager
-            .get_version(self.version.name(), self.mono)
-            .is_some()
-        {
-            anyhow::bail!("Godot {} is already installed.", self.version.name());
+        if manager.get_version(version.name(), mono).is_some() {
+            anyhow::bail!("Godot {} is already installed.", version.name());
         }
 
-        let assets = fetch_version_assets(self.version.name())?;
-        let asset = pick_asset(&assets, self.mono)
+        let assets = fetch_version_assets(version.name())?;
+        let asset = pick_asset(&assets, mono)
             .expect("Couldn't find a Godot build for current OS/arch pair.");
 
         let mut status = spinoff::Spinner::new(
@@ -64,7 +74,7 @@ impl tapcli::Command for GodotInstallCommand {
 
         status.update_text("Extracting..");
 
-        extract_godot(&mut source, &target_dir, self.mono)?;
+        extract_godot(&mut source, &target_dir, mono)?;
 
         status.update_text("Setting up..");
 
@@ -76,17 +86,14 @@ impl tapcli::Command for GodotInstallCommand {
         }
 
         manager.add_version(LocalVersion {
-            name: self.version.name().to_owned(),
+            name: version.name().to_owned(),
             path: target_dir.into_string(),
-            mono: self.mono,
+            mono,
         });
 
         manager.save()?;
 
-        status.success(&format!(
-            "Installed Godot {}!",
-            self.version.display(&self.mono)
-        ));
+        status.success(&format!("Installed Godot {}!", version.display(&mono)));
 
         Ok(())
     }
@@ -197,12 +204,12 @@ fn normalize_entry_path(path: Utf8PathBuf, unwrap_top_dir: bool) -> Utf8PathBuf 
 const TOGGLE_MONO_KEY: cliui::Key = cliui::Key::Char('m');
 const TOGGLE_MONO_DESC: &str = "Install the mono variant?";
 
-fn prompt_for_version() -> anyhow::Result<(OnlineVersion, bool)> {
+fn prompt_for_version(mono: bool) -> anyhow::Result<(OnlineVersion, bool)> {
     let available_versions = fetch_versions()?;
 
     let (version, mono) = Prompt::builder()
         .with_question("Select version")
-        .with_state(false)
+        .with_state(mono)
         .with_items(available_versions)
         .with_action(
             TOGGLE_MONO_KEY,

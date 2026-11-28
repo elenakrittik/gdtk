@@ -1,6 +1,5 @@
 #![deny(clippy::disallowed_types)]
-#![feature(let_chains, decl_macro, impl_trait_in_assoc_type)]
-#![feature(generic_arg_infer)]
+#![feature(decl_macro)]
 
 use tapcli::Command;
 

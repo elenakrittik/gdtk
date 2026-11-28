@@ -1,10 +1,10 @@
 use gdtk_gdscript_ast::{ASTMatchArm, ASTMatchPattern, ASTMatchStmt, ASTVariable, DictPattern};
 
+use crate::Parser;
 use crate::block::parse_block;
 use crate::expressions::parse_expr;
 use crate::lexer::{Token, TokenKind};
 use crate::utils::{advance_and_parse, delemited_by, expect, parse_ident};
-use crate::Parser;
 
 /// Parse a match statement.
 pub fn parse_match<'a>(
@@ -160,7 +160,7 @@ mod tests {
     use gdtk_gdscript_ast::*;
 
     use crate::match_::{parse_match, parse_match_arm, parse_match_pattern};
-    use crate::test_utils::{create_parser, make_ident, make_number, PASS_STMT};
+    use crate::test_utils::{PASS_STMT, create_parser, make_ident, make_number};
 
     #[test]
     fn test_value_pattern() {

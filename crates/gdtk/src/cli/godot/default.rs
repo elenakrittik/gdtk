@@ -1,14 +1,21 @@
 use gdtk_gvm::VersionManager;
 
-use crate::cli::{godot::symlink_default_version, utils::prompt_local_version};
+use crate::cli::{
+    godot::symlink_default_version,
+    utils::{ParserExt, prompt_local_version, resolve_local_version},
+};
 
-pub struct GodotDefaultCommand;
+pub struct GodotDefaultCommand {
+    version: Option<String>,
+}
 
 impl tapcli::Command for GodotDefaultCommand {
     type Error = anyhow::Error;
 
-    fn parse(_: &mut tapcli::Parser) -> Result<Self, Self::Error> {
-        Ok(Self)
+    fn parse(parser: &mut tapcli::Parser) -> Result<Self, Self::Error> {
+        Ok(Self {
+            version: parser.next_value_maybe()?,
+        })
     }
 
     fn run(self) -> Result<Self::Output, Self::Error> {
@@ -19,7 +26,10 @@ impl tapcli::Command for GodotDefaultCommand {
             return Ok(());
         }
 
-        let version = prompt_local_version(&manager)?;
+        let version = match &self.version {
+            Some(spec) => resolve_local_version(&manager, spec)?,
+            None => prompt_local_version(&manager)?,
+        };
 
         symlink_default_version(&version.path())?;
 

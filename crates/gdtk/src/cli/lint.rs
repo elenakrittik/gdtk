@@ -21,6 +21,7 @@ impl tapcli::Command for LintCommand {
         for arg in parser {
             match arg {
                 tapcli::Arg::Value(path) => files.push(path.into()),
+                tapcli::Arg::EndOfOptions => {}
                 other => unknown!(other),
             }
         }

@@ -1,5 +1,3 @@
-#![feature(let_chains, decl_macro)]
-
 pub mod lints;
 pub mod utils;
 

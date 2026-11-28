@@ -7,7 +7,7 @@ use ahash::AHashMap;
 use console::Term;
 use yansi::Paint;
 
-use crate::{prompt::vecview::VecView, StateDisplay};
+use crate::{StateDisplay, prompt::vecview::VecView};
 
 mod action;
 mod builders;

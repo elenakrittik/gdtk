@@ -6,12 +6,12 @@ use gdtk_gdscript_ast::{
 
 use crate::lexer::{Token, TokenKind};
 use crate::{
+    Parser,
     block::parse_block,
     expressions::parse_expr,
     misc::parse_type,
     utils::{expect, parse_ident},
     variables::parse_variable_body,
-    Parser,
 };
 
 /// Parses a `return` statement.
