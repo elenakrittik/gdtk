@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Rust workspace (`crates/*`). `gdtk` is a Godot toolkit CLI: GDScript/GodotCfg parsers, a linter, and a Godot version manager. The repo is itself a Godot project (root `project.godot`).
+Rust workspace (`crates/*`). `gdtk` is a Godot toolkit CLI: GDScript/GodotCfg parsers, a linter, and a Godot version manager. The repo is not a Godot project, root `project.godot` is only for testing purposes.
 
 ## Toolchain
 

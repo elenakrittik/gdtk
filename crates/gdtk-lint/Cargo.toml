@@ -7,3 +7,6 @@ edition = "2024"
 diagnosis = { version = "0.1.0", path = "../diagnosis" }
 gdtk-gdscript-ast = { version = "0.1.0", path = "../gdtk-gdscript-ast" }
 gdtk-span = { path = "../gdtk-span", version = "0.1.0" }
+
+[package.metadata.cargo-shear]
+ignored-paths = ["src/lints/design/mod.rs"]
