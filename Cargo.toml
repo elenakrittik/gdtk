@@ -2,6 +2,53 @@
 members = ["crates/*"]
 resolver = "2"
 
+[workspace.dependencies]
+# Internal crates.
+cliui = { version = "0.1.0", path = "crates/cliui" }
+diagnosis = { version = "0.1.0", path = "crates/diagnosis" }
+gdtk-gdscript-ast = { version = "0.1.0", path = "crates/gdtk-gdscript-ast" }
+gdtk-gdscript-parser = { version = "0.1.0", path = "crates/gdtk-gdscript-parser" }
+gdtk-godotcfg-parser = { version = "0.1.0", path = "crates/gdtk-godotcfg-parser" }
+gdtk-gvm = { version = "0.1.0", path = "crates/gdtk-gvm" }
+gdtk-lint = { version = "0.1.0", path = "crates/gdtk-lint" }
+gdtk-paths = { version = "0.1.0", path = "crates/gdtk-paths" }
+gdtk-span = { version = "0.1.0", path = "crates/gdtk-span" }
+tapcli = { version = "0.1.0", path = "crates/tapcli" }
+
+# External crates.
+ahash = "0.8.11"
+anyhow = "1.0.95"
+camino = "1.1.9"
+codespan-reporting = "0.11.1"
+console = "0.15.10"
+count-digits = "0.5.1"
+cynic = { version = "3.9.1", default-features = false }
+cynic-codegen = { version = "3.9.0", features = ["rkyv"] }
+delegate = "0.13.1"
+derivative = "2.2.0"
+dirs = "6.0.0"
+enum-as-inner = "0.6.0"
+extend = "1.2.0"
+ignore = { version = "0.4.22", features = ["simd-accel"] }
+itertools = "0.14.0"
+logos = "0.14.0"
+miette = { version = "7.4.0", features = ["fancy-no-backtrace"], default-features = false }
+mslnk = "0.1.8"
+pratt = "0.4.0"
+regex = "1.11.1"
+rkyv = "0.8.9"
+serde = "1.0.217"
+spinoff = { version = "0.8.0", features = ["dots2"], default-features = false }
+tabled = "0.17.0"
+thiserror = "2.0.11"
+tracing = "0.1.41"
+tracing-appender = "0.2.3"
+tracing-subscriber = { version = "0.3.19", default-features = false, features = ["fmt", "ansi", "smallvec", "parking_lot"] }
+ureq = "3.0.0-rc1"
+versions = "6.0.0"
+yansi = "1.0.1"
+zip = { version = "2.2.2", default-features = false, features = ["deflate"] }
+
 [profile.release]
 lto = "thin"
 strip = true

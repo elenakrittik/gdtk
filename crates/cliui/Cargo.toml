@@ -11,7 +11,7 @@ repository = "https://github.com/elenakrittik/gdtk/tree/master/crates/cliui"
 documentation = "https://docs.rs/cliui"
 
 [dependencies]
-console = "0.15.10"
-thiserror = "2.0.11"
-yansi = "1.0.1"
-ahash = "0.8.11"
+console.workspace = true
+thiserror.workspace = true
+yansi.workspace = true
+ahash.workspace = true

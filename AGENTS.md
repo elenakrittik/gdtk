@@ -26,6 +26,5 @@ Rust workspace (`crates/*`). `gdtk` is a Godot toolkit CLI: GDScript/GodotCfg pa
 ## Gotchas
 
 - `[patch.crates-io]` pins a **fork of `logos`** (elenakrittik/logos) and **unreleased `ureq` 3.x** git revs on purpose — don't bump them casually. The commented `logos = { path = "../logos" }` line is a local-dev hint; leave it.
-- No `[workspace.dependencies]` — every crate declares its own deps.
 - Root `.gitignore` ignores top-level `*.gd`, `*.godot`, `*.txt`, `*.svg` as "test files" — scratch files at repo root won't appear in `git status`.
 - First builds are slow: `cynic-codegen`, the `logos` fork, and `ureq` all compile from source.
