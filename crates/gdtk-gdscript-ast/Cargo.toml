@@ -8,4 +8,4 @@ edition = "2024"
 [dependencies]
 gdtk-span.workspace = true
 enum-as-inner.workspace = true
-derivative.workspace = true
+educe = "0.8.2"
