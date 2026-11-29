@@ -10,22 +10,22 @@ pub type CodeBlock<'a> = Vec<ASTStatement<'a>>;
 pub type DictValue<'a> = (ASTExpr<'a>, ASTExpr<'a>);
 pub type DictPattern<'a> = (ASTExpr<'a>, Option<Box<ASTMatchPattern<'a>>>);
 
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTFile<'a> {
     pub body: CodeBlock<'a>,
 }
 
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTClassStmt<'a> {
     pub identifier: ASTExpr<'a>,
     pub extends: Option<ASTExpr<'a>>,
     pub body: CodeBlock<'a>,
 }
 
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTVariable<'a> {
     pub identifier: ASTExpr<'a>,
     pub infer_type: bool,
@@ -51,8 +51,8 @@ impl<'a> ASTVariable<'a> {
     }
 }
 
-#[derive(Debug, Clone, derivative::Derivative, enum_as_inner::EnumAsInner)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe, enum_as_inner::EnumAsInner)]
+#[educe(PartialEq)]
 pub enum ASTVariableKind {
     /// Regular (`var`) variable.
     Regular,
@@ -68,34 +68,34 @@ pub enum ASTVariableKind {
     Binding,
 }
 
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTEnumStmt<'a> {
     pub identifier: Option<ASTExpr<'a>>,
     pub variants: Vec<ASTEnumVariant<'a>>,
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTEnumVariant<'a> {
     pub identifier: ASTExpr<'a>,
     pub value: Option<ASTExpr<'a>>,
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
 /// A function.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTFunction<'a> {
     pub identifier: Option<Box<ASTExpr<'a>>>,
     pub parameters: Option<Vec<ASTVariable<'a>>>,
     pub return_type: Option<Box<ASTExpr<'a>>>,
     pub kind: ASTFunctionKind,
     pub body: CodeBlock<'a>,
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
@@ -109,11 +109,11 @@ pub enum ASTFunctionKind {
 }
 
 /// An expression.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTExpr<'a> {
     pub kind: ASTExprKind<'a>,
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
@@ -156,11 +156,11 @@ pub enum ASTExprKind<'a> {
     BinaryExpr(Box<ASTExpr<'a>>, ASTBinaryOp<'a>, Box<ASTExpr<'a>>),
 }
 
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTPrefixOp {
     pub kind: ASTPrefixOpKind,
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
@@ -178,11 +178,11 @@ pub enum ASTPrefixOpKind {
     BitwiseNot,
 }
 
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTPostfixOp<'a> {
     pub kind: ASTPostfixOpKind<'a>,
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
@@ -376,67 +376,67 @@ impl ASTStatement<'_> {
 }
 
 /// A pass statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTPassStmt {
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
 /// An ``assert`` statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTAssertStmt<'a> {
     pub expr: ASTExpr<'a>,
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
 /// A ``break`` statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTBreakStmt {
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
 /// A ``breakpoint`` statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTBreakpointStmt {
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
 /// A ``class_name`` statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTClassNameStmt<'a> {
     pub identifier: ASTExpr<'a>,
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
 /// A ``continue`` statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTContinueStmt {
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
 /// An ``extends`` statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTExtendsStmt<'a> {
     pub identifier: ASTExpr<'a>,
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
 /// A ``for`` loop statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTForStmt<'a> {
     pub binding: ASTVariable<'a>,
     pub container: ASTExpr<'a>,
@@ -444,57 +444,57 @@ pub struct ASTForStmt<'a> {
 }
 
 /// A return statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTReturnStmt<'a> {
     pub expr: Option<ASTExpr<'a>>,
-    #[derivative(PartialEq = "ignore")]
+    #[educe(PartialEq(ignore))]
     pub span: Span,
 }
 
 /// A ``while`` loop statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTWhileStmt<'a> {
     pub expr: ASTExpr<'a>,
     pub block: CodeBlock<'a>,
 }
 
 /// An ``if`` statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTIfStmt<'a> {
     pub expr: ASTExpr<'a>,
     pub block: CodeBlock<'a>,
 }
 
 /// An ``elif`` statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTElifStmt<'a> {
     pub expr: ASTExpr<'a>,
     pub block: CodeBlock<'a>,
 }
 
 /// An ``else`` statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTElseStmt<'a> {
     pub block: CodeBlock<'a>,
     pub span: Span,
 }
 
 /// A ``match`` statement.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTMatchStmt<'a> {
     pub expr: ASTExpr<'a>,
     pub arms: Vec<ASTMatchArm<'a>>,
 }
 
 /// An arm of a [ASTMatchStmt].
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTMatchArm<'a> {
     pub pattern: ASTMatchPattern<'a>,
     pub guard: Option<ASTExpr<'a>>,
@@ -502,8 +502,8 @@ pub struct ASTMatchArm<'a> {
 }
 
 /// A pattern of an [ASTMatchArm].
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub enum ASTMatchPattern<'a> {
     Value(Box<ASTExpr<'a>>),
     Binding(Box<ASTVariable<'a>>),
@@ -515,16 +515,16 @@ pub enum ASTMatchPattern<'a> {
 }
 
 /// An ``@annotation`` attached to an item.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTAnnotationStmt<'a> {
     pub identifier: ASTExpr<'a>,
     pub arguments: Option<Vec<ASTExpr<'a>>>,
 }
 
 /// A ``signal`` definition.
-#[derive(Debug, Clone, derivative::Derivative)]
-#[derivative(PartialEq)]
+#[derive(Debug, Clone, educe::Educe)]
+#[educe(PartialEq)]
 pub struct ASTSignalStmt<'a> {
     pub identifier: ASTExpr<'a>,
     pub parameters: Option<Vec<ASTVariable<'a>>>,
