@@ -1,5 +1,3 @@
-use std::fmt::Debug;
-
 use logos::Logos;
 
 use crate::{
@@ -14,7 +12,7 @@ pub mod parser;
 pub mod token;
 pub mod utils;
 
-pub fn lexer(source: &str) -> impl PeekableResultIterator<Item = Token<'_>> + Debug {
+pub fn lexer(source: &str) -> impl PeekableResultIterator<Item = Token<'_>> {
     TokenKind::lexer(source)
         .spanned()
         .filter_map(|(result, span)| result.ok().zip(Some(span)))
@@ -22,7 +20,7 @@ pub fn lexer(source: &str) -> impl PeekableResultIterator<Item = Token<'_>> + De
         .peekable()
 }
 
-pub fn parser(source: &str) -> Parser<impl PeekableResultIterator<Item = Token<'_>> + Debug> {
+pub fn parser(source: &str) -> Parser<impl PeekableResultIterator<Item = Token<'_>>> {
     Parser {
         tokens: lexer(source),
         had_error: false,

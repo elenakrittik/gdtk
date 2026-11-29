@@ -54,7 +54,8 @@ impl<'a, F: std::io::Write + codespan_reporting::term::termcolor::WriteColor> Vi
 
         let config = codespan_reporting::term::Config::default();
 
-        codespan_reporting::term::emit(f, &config, &self.files, &codespan_diag).unwrap();
+        codespan_reporting::term::emit_to_write_style(f, &config, &self.files, &codespan_diag)
+            .unwrap();
 
         Ok(())
     }

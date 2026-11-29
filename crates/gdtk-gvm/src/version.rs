@@ -51,7 +51,7 @@ pub mod cliui {
         fn display(&self, state: &bool) -> String {
             let suffix = if *state { " (mono)" } else { "" };
 
-            format!("{}{}", &self.data.tag_name, suffix)
+            format!("{}{}", self.data.tag_name, suffix)
         }
     }
 }

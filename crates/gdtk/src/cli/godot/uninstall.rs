@@ -29,14 +29,14 @@ impl tapcli::Command for GodotUninstallCommand {
         };
 
         let Some(previous) = manager.remove_version(&version.name, version.mono) else {
-            anyhow::bail!("Godot {} isn't installed.", &version)
+            anyhow::bail!("Godot {} isn't installed.", version)
         };
 
         std::fs::remove_dir_all(previous.path)?;
 
         manager.save()?;
 
-        println!("Godot {} uninstalled!", &version);
+        println!("Godot {} uninstalled!", version);
 
         Ok(())
     }

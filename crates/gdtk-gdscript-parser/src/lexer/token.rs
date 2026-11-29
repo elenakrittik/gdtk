@@ -343,7 +343,7 @@ pub enum TokenKind<'a> {
 
     /* Specials */
 
-    #[regex("#[^\n]*")]
+    #[regex("#[^\n]*", allow_greedy = true)]
     Comment(&'a str),
 
     /* Reserved and deprecated tokens */
@@ -415,6 +415,6 @@ pub(crate) enum CommentLexer<'a> {
     #[regex("(\\\\)?((\r\n)|(\n))")]
     Newline,
 
-    #[regex("#[^\n]*")]
+    #[regex("#[^\n]*", allow_greedy = true)]
     Comment(&'a str),
 }

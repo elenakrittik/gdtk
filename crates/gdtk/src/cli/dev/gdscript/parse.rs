@@ -21,7 +21,7 @@ impl tapcli::Command for DevGDScriptParseCommand {
         let lexed = gdtk_gdscript_parser::lexer::lex(&content);
         let parsed = gdtk_gdscript_parser::parse_file(lexed);
 
-        eprintln!("Parser output:\n```ron\n{:#?}\n```", &parsed);
+        eprintln!("Parser output:\n```ron\n{:#?}\n```", parsed);
 
         Ok(())
     }

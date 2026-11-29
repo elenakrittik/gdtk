@@ -223,7 +223,7 @@ pub enum TokenKind<'a> {
     /* Specials */
 
     /// A comment.
-    #[regex(";[^\r\n]*\n?", |lex| &lex.slice()[1..])]
+    #[regex(";[^\r\n]*\n?", |lex| &lex.slice()[1..], allow_greedy = true)]
     Comment(&'a str),
 }
 
