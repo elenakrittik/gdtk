@@ -6,9 +6,9 @@ use pratt::{Affix, Associativity, PrattParser, Precedence};
 
 use crate::lexer::{Token, TokenKind};
 use crate::{
+    Parser,
     utils::{advance_and_parse, delemited_by, expect},
     values::{parse_array, parse_dictionary, parse_lambda},
-    Parser,
 };
 
 /// Parse an expression.

@@ -25,7 +25,7 @@ pub struct ReleaseConnection {
     pub page_info: PageInfo,
 }
 
-#[derive(cynic::QueryFragment, Debug, PartialEq)]
+#[derive(cynic::QueryFragment, Debug, PartialEq, Clone)]
 pub struct Release {
     pub tag_name: String,
     pub is_prerelease: bool,

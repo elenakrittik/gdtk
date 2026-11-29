@@ -1,11 +1,11 @@
 use gdtk_gdscript_ast::{ASTExpr, ASTExprKind, ASTPassStmt, ASTStatement};
 
-use crate::lexer::{Token, TokenKind};
 use crate::Parser;
+use crate::lexer::{Token, TokenKind};
 
 pub(crate) const PASS_STMT: ASTStatement = ASTStatement::Pass(ASTPassStmt { span: 0..0 });
 
-pub(crate) fn create_parser(input: &str) -> Parser<impl Iterator<Item = Token<'_>>> {
+pub(crate) fn create_parser(input: &str) -> Parser<'_, impl Iterator<Item = Token<'_>>> {
     crate::parser::Parser::new(crate::lexer::lex(input))
 }
 

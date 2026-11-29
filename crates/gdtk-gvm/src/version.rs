@@ -2,7 +2,7 @@ use versions::Version as SemanticVersion;
 
 use crate::queries::releases::Release as GraphQLRelease;
 
-#[derive(PartialEq, Debug)]
+#[derive(PartialEq, Debug, Clone)]
 pub struct OnlineVersion {
     semantic: SemanticVersion,
     data: GraphQLRelease,
@@ -51,7 +51,7 @@ pub mod cliui {
         fn display(&self, state: &bool) -> String {
             let suffix = if *state { " (mono)" } else { "" };
 
-            format!("{}{}", &self.data.tag_name, suffix)
+            format!("{}{}", self.data.tag_name, suffix)
         }
     }
 }

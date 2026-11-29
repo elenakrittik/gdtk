@@ -1,8 +1,9 @@
 use gdtk_gdscript_ast::{ASTFunctionKind, ASTStatement};
 
+use crate::Parser;
 use crate::classes::{parse_class, parse_enum};
 use crate::expressions::parse_expr;
-use crate::functions::{parse_func, ParseFuncOptions};
+use crate::functions::{ParseFuncOptions, parse_func};
 use crate::lexer::{Token, TokenKind};
 use crate::match_::parse_match;
 use crate::misc::{parse_annotation, parse_signal};
@@ -12,7 +13,6 @@ use crate::statements::{
     parse_for_stmt, parse_if_stmt, parse_pass_stmt, parse_return_stmt, parse_static_var_stmt,
     parse_var_stmt, parse_while_stmt,
 };
-use crate::Parser;
 
 pub fn parse_statement<'a>(
     parser: &mut Parser<'a, impl Iterator<Item = Token<'a>>>,

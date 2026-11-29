@@ -9,7 +9,7 @@ pub struct LocalVersions(pub Vec<LocalVersion>);
 #[derive(Debug, Clone, rkyv::Archive, rkyv::Deserialize, rkyv::Serialize, tabled::Tabled)]
 pub struct LocalVersion {
     #[tabled(rename = "Version")]
-    #[tabled(display_with("ToString::to_string", self))]
+    #[tabled(display = "ToString::to_string")]
     pub name: String,
     #[tabled(rename = "Location")]
     pub path: String,

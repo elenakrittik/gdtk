@@ -2,9 +2,9 @@ use cynic::QueryBuilder;
 
 use crate::{
     queries::{
+        GITHUB_GRAPHQL_API,
         release_assets::{ReleaseAsset, ReleaseAssetsQuery, ReleaseAssetsQueryVariables},
         releases::{ReleasesQuery, ReleasesQueryVariables},
-        GITHUB_GRAPHQL_API,
     },
     version::OnlineVersion,
 };

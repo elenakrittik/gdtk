@@ -1,11 +1,11 @@
 use gdtk_gdscript_ast::{ASTFunction, ASTFunctionKind, ASTVariable, ASTVariableKind};
 
+use crate::Parser;
 use crate::expressions::parse_expr;
-use crate::functions::{parse_func, ParseFuncOptions};
+use crate::functions::{ParseFuncOptions, parse_func};
 use crate::lexer::{Token, TokenKind};
 use crate::misc::parse_type;
 use crate::utils::{expect, parse_ident};
-use crate::Parser;
 
 /// Parses variable body, i.e. any variable without preceding keywords.
 pub fn parse_variable_body<'a>(
@@ -125,7 +125,7 @@ fn parse_variable_etters<'a>(
 mod tests {
     use gdtk_gdscript_ast::*;
 
-    use crate::test_utils::{create_parser, make_ident, make_number, PASS_STMT};
+    use crate::test_utils::{PASS_STMT, create_parser, make_ident, make_number};
     use crate::variables::parse_variable_body;
 
     #[test]

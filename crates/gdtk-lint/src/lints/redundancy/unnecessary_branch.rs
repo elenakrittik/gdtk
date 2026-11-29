@@ -1,5 +1,5 @@
 use diagnosis::{Diagnostic, Highlight, Severity};
-use gdtk_gdscript_ast::{ast, visitor::walk_block, Visitor};
+use gdtk_gdscript_ast::{Visitor, ast, visitor::walk_block};
 
 #[derive(Default, Debug)]
 struct BranchGroup<'a> {

@@ -31,7 +31,7 @@ pub struct Parser<I> {
 
 impl<'a, I> Iterator for Parser<I>
 where
-    I: PeekableResultIterator<Item = Token<'a>> + Debug,
+    I: PeekableResultIterator<Item = Token<'a>>,
 {
     type Item = Result<Line<'a>, Error<'a>>;
 
@@ -63,7 +63,7 @@ where
 
 impl<'a, I> Parser<I>
 where
-    I: PeekableResultIterator<Item = Token<'a>> + Debug,
+    I: PeekableResultIterator<Item = Token<'a>>,
 {
     #[tracing::instrument(skip(self), level = tracing::Level::TRACE)]
     fn parse_comment(&mut self) -> Result<Line<'a>, Error<'a>> {

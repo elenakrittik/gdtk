@@ -505,8 +505,8 @@ pub struct ASTMatchArm<'a> {
 #[derive(Debug, Clone, derivative::Derivative)]
 #[derivative(PartialEq)]
 pub enum ASTMatchPattern<'a> {
-    Value(ASTExpr<'a>),
-    Binding(ASTVariable<'a>),
+    Value(Box<ASTExpr<'a>>),
+    Binding(Box<ASTVariable<'a>>),
     Array(Vec<ASTMatchPattern<'a>>),
     Alternative(Vec<ASTMatchPattern<'a>>),
     Dictionary(Vec<DictPattern<'a>>),

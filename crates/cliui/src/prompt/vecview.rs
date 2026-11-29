@@ -89,7 +89,7 @@ impl<T> VecView<T> {
         }
     }
 
-    pub fn view(&self) -> ViewData<T> {
+    pub fn view(&self) -> ViewData<'_, T> {
         // number of items can be less than the desired length, so we account for that
         let end = std::cmp::min(self.items.len(), self.range_end());
 

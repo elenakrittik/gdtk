@@ -1,11 +1,11 @@
 use gdtk_gdscript_ast::{ASTFunction, ASTFunctionKind, ASTVariableKind};
 
+use crate::Parser;
 use crate::block::parse_block;
 use crate::lexer::{Token, TokenKind};
 use crate::misc::parse_type;
 use crate::utils::{delemited_by, expect, parse_ident};
 use crate::variables::parse_variable_body;
-use crate::Parser;
 
 #[derive(Copy, Clone)]
 pub struct ParseFuncOptions {
@@ -86,8 +86,8 @@ pub fn parse_func<'a>(
 mod tests {
     use gdtk_gdscript_ast::*;
 
-    use crate::functions::{parse_func, ParseFuncOptions};
-    use crate::test_utils::{create_parser, make_ident, make_number, PASS_STMT};
+    use crate::functions::{ParseFuncOptions, parse_func};
+    use crate::test_utils::{PASS_STMT, create_parser, make_ident, make_number};
 
     #[test]
     fn test_parse_func_simple() {

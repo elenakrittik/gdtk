@@ -24,10 +24,10 @@ pub fn setup_tracing(cli: &Cli) -> anyhow::Result<()> {
 }
 
 pub fn resolve_files_by_ext(files: Vec<PathBuf>, ext: &str) -> anyhow::Result<Vec<PathBuf>> {
-    if let [file] = files.as_slice() {
-        if file.to_str().is_some_and(|p| p == "-") {
-            return Ok(files);
-        }
+    if let [file] = files.as_slice()
+        && file.to_str().is_some_and(|p| p == "-")
+    {
+        return Ok(files);
     }
 
     // this right here is how you SHOULD NOT design an API

@@ -1,11 +1,11 @@
 [package]
 name = "gdtk-godotcfg-parser"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [dependencies]
-delegate = "0.13.1"
-enum-as-inner = "0.6.0"
-logos = "0.14.0"
-thiserror = "2.0.11"
-tracing = "0.1.41"
+delegate.workspace = true
+enum-as-inner.workspace = true
+logos.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

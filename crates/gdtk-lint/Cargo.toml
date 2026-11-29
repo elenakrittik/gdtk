@@ -1,9 +1,12 @@
 [package]
 name = "gdtk-lint"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [dependencies]
-diagnosis = { version = "0.1.0", path = "../diagnosis" }
-gdtk-gdscript-ast = { version = "0.1.0", path = "../gdtk-gdscript-ast" }
-gdtk-span = { path = "../gdtk-span", version = "0.1.0" }
+diagnosis.workspace = true
+gdtk-gdscript-ast.workspace = true
+gdtk-span.workspace = true
+
+[package.metadata.cargo-shear]
+ignored-paths = ["src/lints/design/mod.rs"]

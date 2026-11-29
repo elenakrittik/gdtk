@@ -5,10 +5,10 @@ use gdtk_gdscript_ast::{
 
 use crate::lexer::{Token, TokenKind};
 use crate::{
+    Parser,
     expressions::parse_expr,
     utils::{delemited_by, expect, parse_ident},
     variables::parse_variable_body,
-    Parser,
 };
 
 pub fn parse_annotation<'a>(

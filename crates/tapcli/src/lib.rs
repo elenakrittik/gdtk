@@ -45,12 +45,7 @@
 //! }
 //! ```
 
-#![feature(
-    associated_type_defaults,
-    never_type,
-    assert_matches,
-    impl_trait_in_assoc_type
-)]
+#![feature(associated_type_defaults)]
 #![warn(missing_docs, missing_debug_implementations)]
 
 mod arg;

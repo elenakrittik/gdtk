@@ -1,23 +1,23 @@
 [package]
 name = "gdtk-gvm"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-gdtk-paths = { version = "0.1.0", path = "../gdtk-paths" }
-serde = "1.0.217"
-thiserror = "2.0.11"
-versions = "6.0.0"
-tabled = "0.17.0"
-cynic = { version = "3.9.1", default-features = false }
-ureq = { version = "3.0.0-rc1", features = ["json"] }
-rkyv = "0.8.9"
-cliui = { path = "../cliui", optional = true }
+gdtk-paths.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+versions.workspace = true
+tabled.workspace = true
+cynic.workspace = true
+ureq = { workspace = true, features = ["json"] }
+rkyv.workspace = true
+cliui = { workspace = true, optional = true }
 
 [build-dependencies]
-cynic-codegen = { version = "3.9.0", features = ["rkyv"] }
+cynic-codegen.workspace = true
 
 [features]
 default = []

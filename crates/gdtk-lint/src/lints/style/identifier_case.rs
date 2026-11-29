@@ -1,8 +1,7 @@
 use diagnosis::{Diagnostic, Highlight, Severity};
 use gdtk_gdscript_ast::{
-    ast,
+    Visitor, ast,
     visitor::{walk_block, walk_enum_variants, walk_parameters},
-    Visitor,
 };
 
 crate::lint!(IdentifierCase);
@@ -171,7 +170,7 @@ fn variable_case_helper(identifier: &str, variable: &ast::ASTVariable) -> (bool,
     {
         return (
             is_upper_camel_case(identifier),
-            "Names of variables that `preload` or `load` scenes or scripts should be in UpperCamelCase."
+            "Names of variables that `preload` or `load` scenes or scripts should be in UpperCamelCase.",
         );
     }
 

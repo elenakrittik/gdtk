@@ -1,4 +1,4 @@
-#![feature(decl_macro, min_specialization)]
+#![feature(min_specialization)]
 
 pub use versions;
 

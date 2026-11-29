@@ -138,15 +138,15 @@ impl<'a, F: std::io::Write> Visualizer<'a, F> for RustcVisualizer<'a> {
         // Step 3. Draw highlights.
 
         for highlight in diag.highlights {
-            let Some((mut line, column)) = span_to_pos.get(&highlight.span) else {
+            let Some((line_idx, column_idx)) = span_to_pos.get(&highlight.span) else {
                 continue;
             };
 
-            let Some(line_source) = self.source.line(line) else {
+            let Some(line_source) = self.source.line(*line_idx) else {
                 continue;
             };
 
-            line += 1;
+            let line = line_idx + 1;
 
             let local_line_number_offset = line_number_offset + 1 - line.count_digits();
 
@@ -177,12 +177,12 @@ impl<'a, F: std::io::Write> Visualizer<'a, F> for RustcVisualizer<'a> {
             // tabs (under the assumption that all other characters are
             // "1-wide"), so that the total visible width is the same as
             // in the line source.
-            let n_tabs = line_source[..*column]
+            let n_tabs = line_source[..*column_idx]
                 .chars()
                 .filter(|c| c == &'\t')
                 .count();
 
-            write!(f, "{}", " ".repeat(column - n_tabs))?;
+            write!(f, "{}", " ".repeat(column_idx - n_tabs))?;
             write!(f, "{}", "\t".repeat(n_tabs))?;
 
             let span_length = highlight.span.end - highlight.span.start;
