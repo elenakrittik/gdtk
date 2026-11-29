@@ -95,10 +95,10 @@ impl<State, Item: StateDisplay<State>> Prompt<Item, State> {
 
     fn draw_items(&mut self) -> crate::Result<usize> {
         let view = self.view.view();
-        let mut idx = self.view.range_start();
+        let first_item_idx = self.view.range_start();
 
-        for item in view.items {
-            let arrow = if idx == self.view.current_item_index() {
+        for (item, item_idx) in view.items.iter().zip(first_item_idx..) {
+            let arrow = if item_idx == self.view.current_item_index() {
                 ">"
             } else {
                 " "
@@ -110,8 +110,6 @@ impl<State, Item: StateDisplay<State>> Prompt<Item, State> {
                 arrow.paint(ARROW_STYLE),
                 item.display(&self.state)
             )?;
-
-            idx += 1;
         }
 
         let lines_drawn = view.items.len() + self.draw_actions()?;
@@ -126,7 +124,7 @@ impl<State, Item: StateDisplay<State>> Prompt<Item, State> {
                 "{} {}: {}",
                 '?'.paint(CHOICE_STYLE),
                 self.question,
-                &self.view[choice].display(&self.state),
+                self.view[choice].display(&self.state),
             )?;
         } else {
             writeln!(
